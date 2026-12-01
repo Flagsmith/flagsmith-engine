@@ -2,21 +2,23 @@
 
 ## [11.1.3](https://github.com/Flagsmith/flagsmith-engine/compare/v11.1.2...v11.1.3) (2026-12-01)
 
-
 ### CI
 
-* Publish to PyPI without a stored API token ([#370](https://github.com/Flagsmith/flagsmith-engine/issues/370)) ([ff96017](https://github.com/Flagsmith/flagsmith-engine/commit/ff960176ee5809aba9e4872e81e748cf1e2f9e06))
-
+- Publish to PyPI without a stored API token ([#370](https://github.com/Flagsmith/flagsmith-engine/issues/370))
+  ([ff96017](https://github.com/Flagsmith/flagsmith-engine/commit/ff960176ee5809aba9e4872e81e748cf1e2f9e06))
 
 ### Dependency Updates
 
-* update dependency black to v26.10.1 [security] ([#361](https://github.com/Flagsmith/flagsmith-engine/issues/361)) ([cc63b46](https://github.com/Flagsmith/flagsmith-engine/commit/cc63b464e6a03091c4f4bfdcd0c390c51ba95dc0))
-* update dependency datamodel-code-generator to v0.81.0 [security] ([#351](https://github.com/Flagsmith/flagsmith-engine/issues/351)) ([30b3d3d](https://github.com/Flagsmith/flagsmith-engine/commit/30b3d3d647662b0f715880ade628a0488498f66b))
-
+- update dependency black to v26.10.1 [security] ([#361](https://github.com/Flagsmith/flagsmith-engine/issues/361))
+  ([cc63b46](https://github.com/Flagsmith/flagsmith-engine/commit/cc63b464e6a03091c4f4bfdcd0c390c51ba95dc0))
+- update dependency datamodel-code-generator to v0.81.0 [security]
+  ([#351](https://github.com/Flagsmith/flagsmith-engine/issues/351))
+  ([30b3d3d](https://github.com/Flagsmith/flagsmith-engine/commit/30b3d3d647662b0f715880ade628a0488498f66b))
 
 ### Other
 
-* remove release-please workflow ([#368](https://github.com/Flagsmith/flagsmith-engine/issues/368)) ([3e7084c](https://github.com/Flagsmith/flagsmith-engine/commit/3e7084c3136655374674817522b3d965b29a9ecf))
+- remove release-please workflow ([#368](https://github.com/Flagsmith/flagsmith-engine/issues/368))
+  ([3e7084c](https://github.com/Flagsmith/flagsmith-engine/commit/3e7084c3136655374674817522b3d965b29a9ecf))
 
 ## [11.1.2](https://github.com/Flagsmith/flagsmith-engine/compare/v11.1.1...v11.1.2) (2026-11-04)
 
