@@ -132,10 +132,11 @@ typeguard==4.4.4
     # via inflect
 types-setuptools==80.9.0.20250809
     # via -r requirements-dev.in
-typing-extensions==4.14.1
+typing-extensions==4.16.0
     # via
     #   -c requirements.txt
     #   black
+    #   datamodel-code-generator
     #   exceptiongroup
     #   mypy
     #   pydantic
