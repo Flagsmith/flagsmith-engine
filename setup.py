@@ -15,7 +15,7 @@ setup(
     python_requires=">=3.10",
     install_requires=[
         "jsonpath-rfc9535>=0.1.5,<1",
-        "semver>=3.0.4,<4",
+        "semver>=3.1.3,<4",
         "typing-extensions>=4.14.1,<5",
     ],
     classifiers=[
