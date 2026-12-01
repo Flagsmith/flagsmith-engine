@@ -16,7 +16,7 @@ semver==3.0.4
     # via
     #   -c requirements.txt
     #   -r requirements.in
-typing-extensions==4.14.1
+typing-extensions==4.16.0
     # via
     #   -c requirements.txt
     #   -r requirements.in
