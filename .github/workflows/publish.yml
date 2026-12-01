@@ -3,7 +3,7 @@ name: Publish PyPI Package
 on:
   push:
     tags:
-      - '*'
+      - v*
 
 permissions:
   contents: read # Build from source
