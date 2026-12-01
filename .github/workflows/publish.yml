@@ -35,6 +35,7 @@ jobs:
     runs-on: ubuntu-latest
     name: Publish PyPI Package
     needs: build
+    environment: pypi
 
     permissions:
       id-token: write # Authenticate to PyPI via OIDC
