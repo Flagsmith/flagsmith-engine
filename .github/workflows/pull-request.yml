@@ -17,11 +17,6 @@ jobs:
     runs-on: ubuntu-latest
     name: Flag engine Unit tests
 
-    permissions:
-      contents: read # Check out the repository
-      pull-requests: write # Post the coverage report comment on the PR
-      checks: write # 5monkeys/cobertura-action also creates a check run
-
     strategy:
       max-parallel: 4
       matrix:
@@ -50,11 +45,14 @@ jobs:
         run: pytest -p no:warnings
 
       - name: Check Coverage
-        uses: 5monkeys/cobertura-action@v14
+        run: coverage report --fail-under=100 --show-missing
+
+      - name: Upload coverage report
+        if: ${{ matrix.python-version == '3.12' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          minimum_coverage: 100
-          fail_below_threshold: true
-          show_missing: true
+          name: coverage-report
+          path: coverage.xml
 
       - name: Run Benchmarks
         if: ${{ matrix.python-version == '3.12' }}
@@ -63,3 +61,25 @@ jobs:
           mode: simulation
           token: ${{ secrets.CODSPEED_TOKEN }}
           run: pytest --codspeed --no-cov
+
+  coverage:
+    name: Coverage report
+    needs: test
+    # Only for PRs from this repository: fork PRs get a read-only token. Runs no PR code.
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write # Post the coverage report comment on the PR
+      checks: write # 5monkeys/cobertura-action also creates a check run
+    steps:
+      - name: Download coverage report
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: coverage-report
+
+      - name: Report Coverage
+        uses: 5monkeys/cobertura-action@ee5787cc56634acddedc51f21c7947985531e6eb # v14
+        with:
+          minimum_coverage: 100
+          fail_below_threshold: true
+          show_missing: true
