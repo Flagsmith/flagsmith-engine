@@ -9,10 +9,17 @@ on:
     branches:
       - main
 
+permissions:
+  contents: read # Check out the repository
+
 jobs:
   test:
     runs-on: ubuntu-latest
     name: Flag engine Unit tests
+
+    permissions:
+      contents: read # Check out the repository
+      pull-requests: write # Post the coverage report comment on the PR
 
     strategy:
       max-parallel: 4
