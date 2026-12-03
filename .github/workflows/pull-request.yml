@@ -51,7 +51,6 @@ jobs:
           name: coverage-report
           path: coverage.xml
 
-
       - name: Check Coverage
         run: coverage report --fail-under=100 --show-missing
 
@@ -67,7 +66,9 @@ jobs:
     name: Coverage report
     needs: test
     # Only for PRs from this repository: fork PRs get a read-only token. Runs no PR code.
-    if: ${{ !cancelled() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository }}
+    if:
+      ${{ !cancelled() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name ==
+      github.repository }}
     runs-on: ubuntu-latest
     permissions:
       pull-requests: write # Post the coverage report comment on the PR
