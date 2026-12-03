@@ -44,15 +44,16 @@ jobs:
       - name: Run Tests
         run: pytest -p no:warnings
 
-      - name: Check Coverage
-        run: coverage report --fail-under=100 --show-missing
-
       - name: Upload coverage report
-        if: ${{ matrix.python-version == '3.12' }}
+        if: ${{ always() && matrix.python-version == '3.12' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: coverage-report
           path: coverage.xml
+
+
+      - name: Check Coverage
+        run: coverage report --fail-under=100 --show-missing
 
       - name: Run Benchmarks
         if: ${{ matrix.python-version == '3.12' }}
@@ -66,7 +67,7 @@ jobs:
     name: Coverage report
     needs: test
     # Only for PRs from this repository: fork PRs get a read-only token. Runs no PR code.
-    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    if: ${{ !cancelled() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository }}
     runs-on: ubuntu-latest
     permissions:
       pull-requests: write # Post the coverage report comment on the PR
