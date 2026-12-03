@@ -1,13 +1,9 @@
 {
   $schema: 'https://docs.renovatebot.com/renovate-schema.json',
-  // `security:only-security-updates` disables Renovate by default and only lets
-  // vulnerability-alert PRs through. `:semanticCommitScopeDisabled` drops the
-  // semantic-commit scope (e.g. `deps(deps):` becomes `deps:`).
-  extends: ['security:only-security-updates', ':semanticCommitScopeDisabled'],
-  // The default semantic-commit preset would rewrite our `deps` type to
-  // `fix`/`chore`; ignore it so we keep `deps:` as the commit prefix.
-  ignorePresets: [':semanticPrefixFixDepsChoreOthers'],
-  semanticCommitType: 'deps',
+  // The shared `security-only` preset extends `security:only-security-updates`,
+  // which disables Renovate by default and only lets vulnerability-alert PRs
+  // through. It also sets the `deps:` commit prefix with no scope.
+  extends: ['github>Flagsmith/renovate-config:security-only'],
   // `constraintsFiltering: strict` filters out releases whose
   // `requires-python` excludes `constraints.python`.
   constraints: {
