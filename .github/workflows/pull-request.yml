@@ -42,7 +42,7 @@ jobs:
         run: mypy --strict .
 
       - name: Run Tests
-        run: pytest -p no:warnings
+        run: pytest -p no:warnings --cov-fail-under=100
 
       - name: Upload coverage report
         if: ${{ always() && matrix.python-version == '3.12' }}
@@ -50,9 +50,6 @@ jobs:
         with:
           name: coverage-report
           path: coverage.xml
-
-      - name: Check Coverage
-        run: coverage report --fail-under=100 --show-missing
 
       - name: Run Benchmarks
         if: ${{ matrix.python-version == '3.12' }}
@@ -75,11 +72,15 @@ jobs:
       checks: write # 5monkeys/cobertura-action also creates a check run
     steps:
       - name: Download coverage report
+        id: download
+        # No report if the test job failed before running pytest; skip reporting then.
+        continue-on-error: true
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: coverage-report
 
       - name: Report Coverage
+        if: steps.download.outcome == 'success'
         uses: 5monkeys/cobertura-action@ee5787cc56634acddedc51f21c7947985531e6eb # v14
         with:
           minimum_coverage: 100
