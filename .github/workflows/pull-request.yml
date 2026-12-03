@@ -20,6 +20,7 @@ jobs:
     permissions:
       contents: read # Check out the repository
       pull-requests: write # Post the coverage report comment on the PR
+      checks: write # 5monkeys/cobertura-action also creates a check run
 
     strategy:
       max-parallel: 4
