@@ -1,5 +1,23 @@
 # Changelog
 
+## [11.1.4](https://github.com/Flagsmith/flagsmith-engine/compare/v11.1.3...v11.1.4) (2026-12-04)
+
+
+### CI
+
+* Add explicit GITHUB_TOKEN permissions to PR workflow ([#375](https://github.com/Flagsmith/flagsmith-engine/issues/375)) ([df21f23](https://github.com/Flagsmith/flagsmith-engine/commit/df21f23dfadbbe3ba25b388866f98d51b8a59bc9))
+* Pin GitHub Actions to commit SHAs ([#376](https://github.com/Flagsmith/flagsmith-engine/issues/376)) ([abfc333](https://github.com/Flagsmith/flagsmith-engine/commit/abfc3334569431091a0fc5a4ae5f47e42a8156ee))
+
+
+### Dependency Updates
+
+* Update dependency semver to &gt;=3.1.3,&lt;4 [SECURITY] ([#372](https://github.com/Flagsmith/flagsmith-engine/issues/372)) ([00c0011](https://github.com/Flagsmith/flagsmith-engine/commit/00c001196614e37ca98ed71a1ec2dc2c755da9be))
+
+
+### Other
+
+* Use the shared Renovate preset ([#373](https://github.com/Flagsmith/flagsmith-engine/issues/373)) ([c83b075](https://github.com/Flagsmith/flagsmith-engine/commit/c83b07546bf41ca5b5b2b48192e89153984e5003))
+
 ## [11.1.3](https://github.com/Flagsmith/flagsmith-engine/compare/v11.1.2...v11.1.3) (2026-12-01)
 
 ### CI
