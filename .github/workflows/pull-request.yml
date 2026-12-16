@@ -17,6 +17,9 @@ jobs:
     runs-on: ubuntu-latest
     name: Flag engine Unit tests
 
+    permissions:
+      contents: read # Check out the repository
+
     strategy:
       max-parallel: 4
       matrix:
@@ -45,7 +48,7 @@ jobs:
         run: pytest -p no:warnings --cov-fail-under=100
 
       - name: Upload coverage report
-        if: ${{ always() && matrix.python-version == '3.12' }}
+        if: ${{ !cancelled() && matrix.python-version == '3.12' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: coverage-report
@@ -62,15 +65,18 @@ jobs:
   coverage:
     name: Coverage report
     needs: test
-    # Only for PRs from this repository: fork PRs get a read-only token. Runs no PR code.
-    if:
-      ${{ !cancelled() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name ==
-      github.repository }}
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
+    # Runs no pull request code, so it can hold the only write scope in this workflow.
     permissions:
-      pull-requests: write # Post the coverage report comment on the PR
-      checks: write # 5monkeys/cobertura-action also creates a check run
+      contents: read # Check out the repository
+      id-token: write # Authenticate the Codecov upload
+
     steps:
+      - name: Cloning repo
+        # codecov-action matches the paths in coverage.xml against the repository, and fails without it.
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
       - name: Download coverage report
         id: download
         # No report if the test job failed before running pytest; skip reporting then.
@@ -79,10 +85,9 @@ jobs:
         with:
           name: coverage-report
 
-      - name: Report Coverage
+      - name: Upload Coverage
         if: steps.download.outcome == 'success'
-        uses: 5monkeys/cobertura-action@ee5787cc56634acddedc51f21c7947985531e6eb # v14
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
-          minimum_coverage: 100
-          fail_below_threshold: true
-          show_missing: true
+          use_oidc: true
+          files: coverage.xml
