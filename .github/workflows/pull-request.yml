@@ -19,7 +19,6 @@ jobs:
 
     permissions:
       contents: read # Check out the repository
-      code-quality: write # Upload the coverage report
 
     strategy:
       max-parallel: 4
@@ -30,6 +29,8 @@ jobs:
       - name: Cloning repo
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
+          # Coverage is reported against the head commit, so test that tree rather than the merge commit.
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 0
           submodules: recursive
 
@@ -48,14 +49,12 @@ jobs:
       - name: Run Tests
         run: pytest -p no:warnings --cov-fail-under=100
 
-      - name: Upload Coverage
+      - name: Upload coverage report
         if: ${{ !cancelled() && matrix.python-version == '3.12' }}
-        uses: actions/upload-code-coverage@2b21a77928be8d5168c2b9581a67f2adbebacc52 # v1.4.4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          file: coverage.xml
-          language: Python
-          label: code-coverage/pytest
-          fail-on-error: false # Flip to true once Code Quality is enabled on this repository
+          name: coverage-report
+          path: coverage.xml
 
       - name: Run Benchmarks
         if: ${{ matrix.python-version == '3.12' }}
@@ -64,3 +63,31 @@ jobs:
           mode: simulation
           token: ${{ secrets.CODSPEED_TOKEN }}
           run: pytest --codspeed --no-cov
+
+  coverage:
+    name: Coverage report
+    needs: test
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    # Runs no pull request code, so it can hold the only write scope in this workflow.
+    permissions:
+      contents: read
+      code-quality: write # Upload the coverage report
+
+    steps:
+      - name: Download coverage report
+        id: download
+        # No report if the test job failed before running pytest; skip reporting then.
+        continue-on-error: true
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: coverage-report
+
+      - name: Upload Coverage
+        if: steps.download.outcome == 'success'
+        uses: actions/upload-code-coverage@2b21a77928be8d5168c2b9581a67f2adbebacc52 # v1.4.4
+        with:
+          file: coverage.xml
+          language: Python
+          label: code-coverage/pytest
+          fail-on-error: false # Flip to true once Code Quality is enabled on this repository
