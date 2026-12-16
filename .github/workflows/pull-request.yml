@@ -67,10 +67,7 @@ jobs:
   coverage:
     name: Coverage report
     needs: test
-    # Fork pull requests run with a read-only token, so no OIDC token is issued and the upload cannot authenticate.
-    if:
-      ${{ !cancelled() && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name ==
-      github.repository) }}
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     # Runs no pull request code, so it can hold the only write scope in this workflow.
     permissions:
