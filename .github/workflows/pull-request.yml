@@ -67,14 +67,23 @@ jobs:
   coverage:
     name: Coverage report
     needs: test
-    if: ${{ !cancelled() }}
+    # Fork pull requests run with a read-only token, so no OIDC token is issued and the upload cannot authenticate.
+    if:
+      ${{ !cancelled() && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name ==
+      github.repository) }}
     runs-on: ubuntu-latest
     # Runs no pull request code, so it can hold the only write scope in this workflow.
     permissions:
-      contents: read
-      code-quality: write # Upload the coverage report
+      contents: read # Check out the repository
+      id-token: write # Authenticate the Codecov upload
 
     steps:
+      - name: Cloning repo
+        # codecov-action needs a working tree to map the report's paths onto the repository.
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+
       - name: Download coverage report
         id: download
         # No report if the test job failed before running pytest; skip reporting then.
@@ -85,9 +94,7 @@ jobs:
 
       - name: Upload Coverage
         if: steps.download.outcome == 'success'
-        uses: actions/upload-code-coverage@2b21a77928be8d5168c2b9581a67f2adbebacc52 # v1.4.4
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
-          file: coverage.xml
-          language: Python
-          label: code-coverage/pytest
-          fail-on-error: false # Flip to true once Code Quality is enabled on this repository
+          use_oidc: true
+          files: coverage.xml
