@@ -29,8 +29,6 @@ jobs:
       - name: Cloning repo
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
-          # Coverage is reported against the head commit, so test that tree rather than the merge commit.
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 0
           submodules: recursive
 
@@ -76,10 +74,8 @@ jobs:
 
     steps:
       - name: Cloning repo
-        # codecov-action needs a working tree to map the report's paths onto the repository.
+        # codecov-action matches the paths in coverage.xml against the repository, and fails without it.
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-        with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
 
       - name: Download coverage report
         id: download
