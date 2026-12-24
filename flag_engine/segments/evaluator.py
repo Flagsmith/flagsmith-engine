@@ -32,7 +32,7 @@ from flag_engine.segments.types import (
 )
 from flag_engine.segments.utils import get_matching_function
 from flag_engine.utils.hashing import get_hashed_percentage_for_object_ids
-from flag_engine.utils.semver import is_semver
+from flag_engine.utils.semver import is_semver, remove_semver_suffix
 from flag_engine.utils.types import SupportsStr, get_casting_function
 
 
@@ -611,6 +611,11 @@ def _evaluate_modulo(
     return context_value % divisor == remainder
 
 
+@lru_cache(maxsize=1024)
+def _parse_semver(context_value: str) -> semver.Version:
+    return semver.Version.parse(context_value)
+
+
 def _context_value_typed(
     func: typing.Callable[..., bool],
 ) -> typing.Callable[[typing.Optional[str], ContextValue], bool]:
@@ -621,8 +626,9 @@ def _context_value_typed(
     ) -> bool:
         with suppress(TypeError, ValueError):
             if isinstance(context_value, str) and is_semver(segment_value):
-                context_value = semver.Version.parse(
-                    context_value,
+                return func(
+                    _parse_semver(context_value),
+                    _parse_semver(remove_semver_suffix(segment_value)),
                 )
             match_value = get_casting_function(context_value)(segment_value)
             return func(context_value, match_value)
