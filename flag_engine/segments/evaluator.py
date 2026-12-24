@@ -613,11 +613,6 @@ def _evaluate_modulo(
 
 @lru_cache(maxsize=1024)
 def _parse_semver(context_value: str) -> semver.Version:
-    """
-    Parse a context value into a version.
-    Memoised because one evaluation compares the same context value against
-    every semver condition the environment defines.
-    """
     return semver.Version.parse(context_value)
 
 
