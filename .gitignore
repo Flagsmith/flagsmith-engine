@@ -17,6 +17,7 @@ checkstyle.txt
 **/.pytest_cache/
 .tox
 *egg-info
+build/
 dist/
 
 # Coverage
