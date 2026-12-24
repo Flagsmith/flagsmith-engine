@@ -1,6 +1,7 @@
 import typing
 
 import pytest
+import semver
 from pytest_lazy_fixtures import lf
 from pytest_mock import MockerFixture
 
@@ -15,6 +16,7 @@ from flag_engine.result.types import FlagResult
 from flag_engine.segments import constants
 from flag_engine.segments.evaluator import (
     _matches_context_value,
+    _parse_semver,
     context_matches_condition,
     get_context_value,
     get_flag_result_from_context,
@@ -557,6 +559,26 @@ def test_segment_condition_matches_context_value_for_semver(
 
     # Then
     assert result == expected_result
+
+
+def test_segment_condition_parses_each_version_once_however_often_evaluated(
+    mocker: MockerFixture,
+) -> None:
+    # Given
+    _parse_semver.cache_clear()
+    parse = mocker.spy(semver.Version, "parse")
+    segment_condition: StrValueSegmentCondition = {
+        "operator": constants.GREATER_THAN,
+        "property": "version",
+        "value": "1.0.0:semver",
+    }
+
+    # When
+    results = [_matches_context_value(segment_condition, "2.5.1") for _ in range(10)]
+
+    # Then
+    assert results == [True] * 10
+    assert parse.call_count == 2
 
 
 @pytest.mark.parametrize(
