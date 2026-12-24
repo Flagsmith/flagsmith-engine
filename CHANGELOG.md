@@ -2,29 +2,38 @@
 
 ## [11.1.4](https://github.com/Flagsmith/flagsmith-engine/compare/v11.1.3...v11.1.4) (2026-12-24)
 
-
 ### CI
 
-* Add explicit GITHUB_TOKEN permissions to PR workflow ([#375](https://github.com/Flagsmith/flagsmith-engine/issues/375)) ([df21f23](https://github.com/Flagsmith/flagsmith-engine/commit/df21f23dfadbbe3ba25b388866f98d51b8a59bc9))
-* Migrate coverage reporting from cobertura-action to Codecov ([#377](https://github.com/Flagsmith/flagsmith-engine/issues/377)) ([25957be](https://github.com/Flagsmith/flagsmith-engine/commit/25957beb80948f2f34c2581e6b961d78eced5f70))
-* Pin GitHub Actions to commit SHAs ([#376](https://github.com/Flagsmith/flagsmith-engine/issues/376)) ([abfc333](https://github.com/Flagsmith/flagsmith-engine/commit/abfc3334569431091a0fc5a4ae5f47e42a8156ee))
-
+- Add explicit GITHUB_TOKEN permissions to PR workflow
+  ([#375](https://github.com/Flagsmith/flagsmith-engine/issues/375))
+  ([df21f23](https://github.com/Flagsmith/flagsmith-engine/commit/df21f23dfadbbe3ba25b388866f98d51b8a59bc9))
+- Migrate coverage reporting from cobertura-action to Codecov
+  ([#377](https://github.com/Flagsmith/flagsmith-engine/issues/377))
+  ([25957be](https://github.com/Flagsmith/flagsmith-engine/commit/25957beb80948f2f34c2581e6b961d78eced5f70))
+- Pin GitHub Actions to commit SHAs ([#376](https://github.com/Flagsmith/flagsmith-engine/issues/376))
+  ([abfc333](https://github.com/Flagsmith/flagsmith-engine/commit/abfc3334569431091a0fc5a4ae5f47e42a8156ee))
 
 ### Dependency Updates
 
-* Update dependency semver to &gt;=3.1.3,&lt;4 [SECURITY] ([#372](https://github.com/Flagsmith/flagsmith-engine/issues/372)) ([00c0011](https://github.com/Flagsmith/flagsmith-engine/commit/00c001196614e37ca98ed71a1ec2dc2c755da9be))
-* Update dependency tests/engine_tests/engine-test-data to v3.13.2 ([#367](https://github.com/Flagsmith/flagsmith-engine/issues/367)) ([73bcaa3](https://github.com/Flagsmith/flagsmith-engine/commit/73bcaa317ac7d9ce2ee30baab5ed8d8ee2149751))
-
+- Update dependency semver to &gt;=3.1.3,&lt;4 [SECURITY]
+  ([#372](https://github.com/Flagsmith/flagsmith-engine/issues/372))
+  ([00c0011](https://github.com/Flagsmith/flagsmith-engine/commit/00c001196614e37ca98ed71a1ec2dc2c755da9be))
+- Update dependency tests/engine_tests/engine-test-data to v3.13.2
+  ([#367](https://github.com/Flagsmith/flagsmith-engine/issues/367))
+  ([73bcaa3](https://github.com/Flagsmith/flagsmith-engine/commit/73bcaa317ac7d9ce2ee30baab5ed8d8ee2149751))
 
 ### Performance Improvements
 
-* **Segments:** Parse each version once per evaluation ([#378](https://github.com/Flagsmith/flagsmith-engine/issues/378)) ([6d2d2a8](https://github.com/Flagsmith/flagsmith-engine/commit/6d2d2a841efc7d5d35662bd82f9396a80797d285))
-
+- **Segments:** Parse each version once per evaluation
+  ([#378](https://github.com/Flagsmith/flagsmith-engine/issues/378))
+  ([6d2d2a8](https://github.com/Flagsmith/flagsmith-engine/commit/6d2d2a841efc7d5d35662bd82f9396a80797d285))
 
 ### Other
 
-* **deps:** bump semver from 3.0.4 to 3.1.3 ([#371](https://github.com/Flagsmith/flagsmith-engine/issues/371)) ([43765c4](https://github.com/Flagsmith/flagsmith-engine/commit/43765c45b9483180ed6a2c9418dae9689f565914))
-* Use the shared Renovate preset ([#373](https://github.com/Flagsmith/flagsmith-engine/issues/373)) ([c83b075](https://github.com/Flagsmith/flagsmith-engine/commit/c83b07546bf41ca5b5b2b48192e89153984e5003))
+- **deps:** bump semver from 3.0.4 to 3.1.3 ([#371](https://github.com/Flagsmith/flagsmith-engine/issues/371))
+  ([43765c4](https://github.com/Flagsmith/flagsmith-engine/commit/43765c45b9483180ed6a2c9418dae9689f565914))
+- Use the shared Renovate preset ([#373](https://github.com/Flagsmith/flagsmith-engine/issues/373))
+  ([c83b075](https://github.com/Flagsmith/flagsmith-engine/commit/c83b07546bf41ca5b5b2b48192e89153984e5003))
 
 ## [11.1.3](https://github.com/Flagsmith/flagsmith-engine/compare/v11.1.2...v11.1.3) (2026-12-01)
 
